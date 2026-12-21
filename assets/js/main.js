@@ -95,6 +95,25 @@
     });
   }
 
+  // Role videos (NGO page): a tab per role switches the one player.
+  var roleVideo = document.getElementById('role-video');
+  var roleDesc = document.getElementById('role-desc');
+  if (roleVideo) {
+    var tabs = document.querySelectorAll('.role-tabs [data-role]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+        var role = tab.dataset.role;
+        roleVideo.pause();
+        roleVideo.poster = '../assets/img/role-' + role + '.jpg';
+        roleVideo.src = '../assets/video/role-' + role + '.mp4';
+        roleVideo.setAttribute('aria-label', 'GojoSuite NGO for ' + tab.textContent.toLowerCase());
+        if (roleDesc) roleDesc.textContent = tab.dataset.desc;
+        roleVideo.play().catch(function () {});
+      });
+    });
+  }
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();

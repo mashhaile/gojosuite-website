@@ -48,6 +48,53 @@
     });
   }
 
+  // Sign in: the header button opens a small window with two choices:
+  // clients sign in; new visitors book a demo by WhatsApp or email.
+  // Browsers without <dialog> simply follow the link to the app.
+  var WHATSAPP = 'https://wa.me/251913306128?text=' + encodeURIComponent("Hello Gojo Technology, I'd like a demo of GojoSuite NGO.");
+  var EMAIL = 'mailto:info@gojotechnology.com?subject=' + encodeURIComponent('GojoSuite NGO demo');
+  var dialog = null;
+
+  function buildDialog() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'signin-dialog';
+    dialog.setAttribute('aria-labelledby', 'signin-title');
+    dialog.innerHTML =
+      '<button type="button" class="dialog-close" aria-label="Close">×</button>' +
+      '<h3 id="signin-title">GojoSuite NGO</h3>' +
+      '<div class="dialog-option">' +
+        '<h4>Already a client?</h4>' +
+        '<p>Sign in with the account your organization gave you.</p>' +
+        '<a class="btn btn-dark" href="https://ngo.gojosuite.com">Sign in →</a>' +
+      '</div>' +
+      '<div class="dialog-option">' +
+        '<h4>New to GojoSuite?</h4>' +
+        '<p>Book a demo. We\'ll show you GojoSuite NGO with your own programs in mind.</p>' +
+        '<div class="btn-row">' +
+          '<a class="btn btn-whatsapp" href="' + WHATSAPP + '" target="_blank" rel="noopener">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
+            'WhatsApp</a>' +
+          '<a class="btn btn-gold" href="' + EMAIL + '">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>' +
+            'Email us</a>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(dialog);
+    dialog.querySelector('.dialog-close').addEventListener('click', function () { dialog.close(); });
+    // A click on the dark backdrop (outside the box) closes it.
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  }
+
+  if (window.HTMLDialogElement) {
+    document.querySelectorAll('[data-signin]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!dialog) buildDialog();
+        dialog.showModal();
+      });
+    });
+  }
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();

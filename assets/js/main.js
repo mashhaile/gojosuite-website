@@ -30,9 +30,11 @@
     b.addEventListener('click', function () { apply(b.dataset.lang); store(b.dataset.lang); });
   });
 
-  var params = new URLSearchParams(location.search);
-  var start = params.get('lang') || load() || 'en';
-  if (start === 'am') apply('am');
+  // Amharic is switched off for now: the switch is hidden and every visit shows English.
+  // To turn it back on, restore the .lang-switch block in each page and the lines below.
+  // var params = new URLSearchParams(location.search);
+  // var start = params.get('lang') || load() || 'en';
+  // if (start === 'am') apply('am');
 
   var btn = document.querySelector('.menu-btn');
   var links = document.querySelector('.nav-links');

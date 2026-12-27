@@ -94,7 +94,8 @@ html[lang="am"] .hero h1 { font-size: 48px; line-height: 1.25; }
 .launcher-foot { margin-top: 18px; padding-top: 16px; border-top: 1px solid #2C4C7C; display: flex; justify-content: space-between; align-items: center; color: var(--muted-on-dark); font-size: 13px; }
 
 /* ---------- Apps (Odoo-style catalogue) ---------- */
-.apps-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; margin-top: 40px; }
+.apps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.apps-grid .app-card.soon { grid-column: 1 / -1; }
 .app-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s; }
 a.app-card:hover { box-shadow: 0 18px 50px rgba(16,43,82,.12); transform: translateY(-2px); }
 .app-card-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }

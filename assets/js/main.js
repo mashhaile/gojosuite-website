@@ -51,11 +51,11 @@
   // Sign in: the header button opens a small window with two choices:
   // clients sign in; new visitors book a demo by WhatsApp or email.
   // Browsers without <dialog> simply follow the link to the app.
-  // data-signin="" or "ngo": GojoSuite NGO; "school": GojoSuite School;
+  // data-signin="" or "ngo": Gojo NGO; "school": Gojo School;
   // "all" (home page): a sign-in button for each app.
   var APPS = {
-    ngo: { name: 'GojoSuite NGO', url: 'https://ngo.gojosuite.com', pitch: 'with your own programs in mind' },
-    school: { name: 'GojoSuite School', url: 'https://school.gojosuite.com', pitch: 'with your own classes and fees in mind' }
+    ngo: { name: 'Gojo NGO', url: 'https://ngo.gojosuite.com', pitch: 'with your own programs in mind' },
+    school: { name: 'Gojo School', url: 'https://school.gojosuite.com', pitch: 'with your own classes and fees in mind' }
   };
   var dialogs = {};
   var dialog = null;
@@ -67,7 +67,7 @@
     var WHATSAPP = 'https://wa.me/251913306128?text=' + encodeURIComponent("Hello Gojo Technology, I'd like a demo of " + title + '.');
     var EMAIL = 'mailto:info@gojotechnology.com?subject=' + encodeURIComponent(title + ' demo');
     var signIn = all
-      ? '<div class="btn-row"><a class="btn btn-dark" href="' + APPS.ngo.url + '">GojoSuite NGO →</a><a class="btn btn-dark" href="' + APPS.school.url + '">GojoSuite School →</a></div>'
+      ? '<div class="btn-row"><a class="btn btn-dark" href="' + APPS.ngo.url + '">Gojo NGO →</a><a class="btn btn-dark" href="' + APPS.school.url + '">Gojo School →</a></div>'
       : '<a class="btn btn-dark" href="' + app.url + '">Sign in →</a>';
     dialog = document.createElement('dialog');
     dialog.className = 'signin-dialog';
@@ -123,7 +123,7 @@
         roleVideo.pause();
         roleVideo.poster = '../assets/img/role-' + role + '.jpg';
         roleVideo.src = '../assets/video/role-' + role + '.mp4';
-        roleVideo.setAttribute('aria-label', 'GojoSuite NGO for ' + tab.textContent.toLowerCase());
+        roleVideo.setAttribute('aria-label', 'Gojo NGO for ' + tab.textContent.toLowerCase());
         if (roleDesc) roleDesc.textContent = tab.dataset.desc;
         roleVideo.play().catch(function () {});
       });
